@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="100%" height="100%">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+
+    <!-- Water gradients -->
+    <linearGradient id="poolDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="poolLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="poolDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e40af" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <!-- Soft drop shadow for buildings/pools -->
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="720" fill="url(#bgGrad)" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#e2e8f0" stroke-width="1" opacity="0.6">
+    <path d="M0 120 H1000 M0 240 H1000 M0 360 H1000 M0 480 H1000 M0 600 H1000" />
+    <path d="M200 0 V720 M400 0 V720 M600 0 V720 M800 0 V720" />
+  </g>
+
+  <!-- ================= MAIN PARK BOUNDARY & GROUND ================= -->
+  <!-- Western & Southern Parking / Outer Road Base -->
+  <path d="M 110 210
+           L 55 340
+           L 135 510
+           L 220 620
+           L 945 675
+           L 875 505
+           L 705 515
+           L 615 470
+           L 510 385
+           L 435 320
+           L 365 250
+           L 360 65
+           L 215 65
+           L 120 155 Z"
+        fill="#d6c7b2" stroke="#b8a58b" stroke-width="3" stroke-linejoin="round" filter="url(#softShadow)" />
+
+  <!-- Main Green Park Lawn Area -->
+  <path d="M 122 162
+           L 218 72
+           L 352 72
+           L 358 255
+           L 430 326
+           L 504 390
+           L 608 475
+           L 696 518
+           L 706 595
+           L 595 605
+           L 495 595
+           L 355 590
+           L 240 535
+           L 155 430
+           L 130 280 Z"
+        fill="#6ee7b7" fill-opacity="0.45" />
+  <path d="M 122 162
+           L 218 72
+           L 352 72
+           L 358 255
+           L 430 326
+           L 504 390
+           L 608 475
+           L 696 518
+           L 706 595
+           L 595 605
+           L 495 595
+           L 355 590
+           L 240 535
+           L 155 430
+           L 130 280 Z"
+        fill="#4ade80" stroke="#22c55e" stroke-width="2" stroke-linejoin="round" opacity="0.88" />
+
+  <!-- North-West Dark Green Area (Taman Seledri / Camping Ground) -->
+  <path d="M 135 162 L 195 108 L 238 145 L 200 240 L 145 205 Z"
+        fill="#15803d" stroke="#166534" stroke-width="2" stroke-linejoin="round" />
+
+  <!-- Walking Paths (Light Cream / Paving) -->
+  <g fill="none" stroke="#fef3c7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M 865 615 L 700 598 L 575 595 L 430 565 L 300 495 L 220 390 L 210 245 L 245 125" />
+    <path d="M 430 565 L 485 450 L 385 375 L 340 270" />
+    <path d="M 690 545 L 605 510 L 515 470" />
+  </g>
+  <g fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.55">
+    <path d="M 865 615 L 700 598 L 575 595 L 430 565 L 300 495 L 220 390 L 210 245 L 245 125" />
+    <path d="M 430 565 L 485 450 L 385 375 L 340 270" />
+  </g>
+
+  <!-- ================= WATER ZONES / POOLS ================= -->
+  <!-- 1. Northern Pool (Kolam Renang Dewasa) -->
+  <rect x="236" y="138" width="94" height="72" rx="8"
+        fill="url(#poolDeep)" stroke="#075985" stroke-width="2.5" filter="url(#softShadow)" />
+  <rect x="242" y="144" width="82" height="60" rx="5" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7" />
+
+  <!-- 2. Upper-Middle Pool (Kolam Ikan / Kolam) -->
+  <path d="M 218 228 L 325 224 L 335 298 L 215 304 Z"
+        fill="url(#poolLight)" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round" filter="url(#softShadow)" />
+
+  <!-- 3. Central Lagoon Pool with Green Island (Kolam Arus / Pulau Tengah) -->
+  <path d="M 192 340
+           C 188 310, 235 305, 275 325
+           C 315 340, 355 315, 385 335
+           C 405 355, 395 405, 355 425
+           C 305 445, 225 435, 195 395
+           C 182 375, 194 355, 192 340 Z"
+        fill="url(#poolDeep)" stroke="#075985" stroke-width="2.5" filter="url(#softShadow)" />
+  <!-- Central Island -->
+  <path d="M 225 352
+           C 245 338, 295 345, 325 355
+           C 350 365, 355 390, 330 402
+           C 295 415, 240 408, 222 385
+           C 212 372, 215 360, 225 352 Z"
+        fill="#22c55e" stroke="#15803d" stroke-width="2" />
+  <!-- Island Wooden Pavilion -->
+  <rect x="282" y="356" width="22" height="36" rx="3" fill="#78350f" stroke="#451a03" stroke-width="1.5" />
+
+  <!-- 4. Lower-Left Pools (Kolam Renang Anak & Kolam Terapi) -->
+  <rect x="330" y="492" width="54" height="44" rx="6"
+        fill="url(#poolLight)" stroke="#0284c7" stroke-width="2" filter="url(#softShadow)" />
+  <rect x="315" y="555" width="76" height="24" rx="6"
+        fill="#0284c7" stroke="#075985" stroke-width="2" filter="url(#softShadow)" />
+  <path d="M 412 496 L 468 492 L 478 562 L 420 568 Z"
+        fill="url(#poolDark)" stroke="#172554" stroke-width="2" stroke-linejoin="round" filter="url(#softShadow)" />
+
+  <!-- 5. Eastern Pool (Near Main Parking) -->
+  <rect x="576" y="520" width="78" height="48" rx="6"
+        fill="url(#poolLight)" stroke="#0284c7" stroke-width="2.5" filter="url(#softShadow)" />
+
+  <!-- ================= BUILDINGS, GAZEBOS & FACILITIES ================= -->
+  <!-- Northern Buildings (Gedung Serbaguna / Kantor / Gudang) -->
+  <rect x="242" y="88" width="58" height="28" rx="4" fill="#7e22ce" stroke="#581c87" stroke-width="2" filter="url(#softShadow)" />
+  <rect x="308" y="86" width="32" height="26" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2" filter="url(#softShadow)" />
+
+  <!-- Gazebos & Warung around Lagoon & Central Area -->
+  <g fill="#78350f" stroke="#451a03" stroke-width="1.5" filter="url(#softShadow)">
+    <!-- West side gazebos -->
+    <rect x="170" y="330" width="18" height="20" rx="3" />
+    <rect x="172" y="370" width="18" height="20" rx="3" />
+    <rect x="195" y="415" width="18" height="18" rx="3" />
+    <rect x="220" y="432" width="18" height="18" rx="3" />
+    <!-- East side of lagoon -->
+    <rect x="396" y="338" width="18" height="18" rx="3" />
+    <rect x="405" y="362" width="18" height="18" rx="3" />
+    <rect x="415" y="388" width="18" height="18" rx="3" />
+    <!-- Central Pendopo & Lesehan -->
+    <polygon points="432,418 468,408 476,442 440,452" fill="#92400e" />
+    <rect x="322" y="454" width="32" height="26" rx="4" fill="#a855f7" stroke="#6b21a8" />
+    <rect x="348" y="534" width="44" height="18" rx="3" fill="#6b21a8" stroke="#3b0764" />
+    <!-- East structures -->
+    <rect x="520" y="458" width="44" height="22" rx="4" fill="#92400e" />
+    <rect x="598" y="492" width="32" height="18" rx="3" fill="#78350f" />
+    <!-- Orange Pantry / Musholla / Ticket Booth -->
+    <rect x="502" y="566" width="36" height="32" rx="4" fill="#ea580c" stroke="#9a3412" />
+    <rect x="546" y="564" width="18" height="32" rx="3" fill="#64748b" stroke="#334155" />
+  </g>
+
+  <!-- Trees / Greenery Accents -->
+  <g fill="#15803d" stroke="#14532d" stroke-width="1.5">
+    <circle cx="105" cy="245" r="18" />
+    <circle cx="102" cy="340" r="14" />
+    <circle cx="290" cy="632" r="13" />
+    <circle cx="480" cy="402" r="12" />
+    <circle cx="670" cy="525" r="11" />
+  </g>
+
+  <!-- ================= PARKING ZONE MARKINGS ================= -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.75">
+    <!-- East main parking bays -->
+    <line x1="720" y1="530" x2="720" y2="575" />
+    <line x1="760" y1="530" x2="760" y2="575" />
+    <line x1="800" y1="530" x2="800" y2="575" />
+    <line x1="840" y1="530" x2="840" y2="575" />
+    <!-- West parking bays -->
+    <line x1="175" y1="535" x2="205" y2="515" />
+    <line x1="205" y1="570" x2="235" y2="550" />
+  </g>
+
+  <!-- Subtle Parked Car Icons (Decorative) -->
+  <g opacity="0.85">
+    <rect x="742" y="544" width="14" height="24" rx="4" fill="#0f766e" />
+    <rect x="815" y="544" width="14" height="24" rx="4" fill="#eab308" />
+    <rect x="886" y="618" width="22" height="13" rx="4" fill="#facc15" />
+    <rect x="195" y="505" width="22" height="12" rx="4" transform="rotate(-32 195 505)" fill="#3b82f6" />
+    <rect x="262" y="592" width="12" height="22" rx="4" transform="rotate(15 262 592)" fill="#ef4444" />
+  </g>
+
+  <!-- ================= ZONE LABELS (SUBTLE WATERMARK) ================= -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-weight="700" text-anchor="middle" fill="#0f172a" opacity="0.45" font-size="11" letter-spacing="0.8">
+    <text x="805" y="608">ZONA PARKIR TIMUR (UTAMA)</text>
+    <text x="195" y="575" transform="rotate(34 195 575)">ZONA PARKIR BARAT</text>
+    <text x="180" y="178" fill="#ffffff" opacity="0.75">AREA HIJAU &amp; CAMPING</text>
+    <text x="283" y="178" fill="#ffffff" opacity="0.75">KOLAM UTARA</text>
+    <text x="282" y="388" fill="#ffffff" opacity="0.85">ZONA LAGUNA</text>
+  </g>
+
+  <!-- ================= COMPASS ROSE (ORIENTATION) ================= -->
+  <g transform="translate(600, 225)">
+    <circle cx="0" cy="0" r="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#softShadow)" />
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <!-- Diagonal needles -->
+    <polygon points="0,-10 26,-26 10,0 26,26 0,10 -26,26 -10,0 -26,-26" fill="#94a3b8" opacity="0.45" />
+    <!-- Main N-S-E-W needles -->
+    <polygon points="0,-42 10,-10 0,0 -10,-10" fill="#ef4444" />
+    <polygon points="0,42 10,10 0,0 -10,10" fill="#3b82f6" />
+    <polygon points="42,0 10,10 0,0 10,-10" fill="#ef4444" />
+    <polygon points="-42,0 -10,10 0,0 -10,-10" fill="#3b82f6" />
+    <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#334155" stroke-width="2" />
+    <!-- Labels (U, S, B, T) -->
+    <g font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="14" fill="#1e293b" text-anchor="middle">
+      <text x="0" y="-64">U</text>
+      <text x="0" y="75">S</text>
+      <text x="-68" y="5">B</text>
+      <text x="68" y="5">T</text>
+    </g>
+  </g>
+</svg>
