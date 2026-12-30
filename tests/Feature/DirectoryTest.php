@@ -24,7 +24,21 @@ class DirectoryTest extends TestCase
         $response->assertSee('Janti Park Directory');
         $response->assertSee('Kolam Renang Anak-anak');
         $response->assertSee('Musholla');
+        $response->assertSee('Login Pengelola');
         $this->assertEquals(28, Facility::count());
+    }
+
+    public function test_kiosk_mode_hides_admin_login_and_shows_quick_tap(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $response = $this->get('/kiosk');
+
+        $response->assertStatus(200);
+        $response->assertSee('Peta &amp; Informasi Fasilitas Janti Park', false);
+        $response->assertSee('Toilet / Bilas');
+        $response->assertSee('Reset Denah');
+        $response->assertDontSee('Login Pengelola');
     }
 
     public function test_api_facilities_supports_search_and_category_filter(): void

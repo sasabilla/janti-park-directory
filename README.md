@@ -13,6 +13,7 @@ Proyek Ujian Akhir Semester (UAS) — Pemrograman Berorientasi Projek, S1 Inform
 - **Direktori & Pencarian**: Pencarian *real-time*, filter zona kawasan, dan filter kategori yang langsung terhubung ke posisi pin pada denah.
 - **Responsif**: Mendukung tampilan *split-view* pada desktop dan tab khusus *Peta Denah / Daftar Fasilitas* pada smartphone.
 - **Panel Pengelola (Admin)**: Login pengelola dengan CRUD fasilitas serta fitur **Map Coordinate Picker** (klik langsung pada denah untuk menentukan titik koordinat `x%`, `y%`).
+- **Mode Kiosk Layar Sentuh (`/kiosk`)**: Tampilan khusus anjungan informasi di pintu masuk tanpa tombol login admin, dilengkapi tombol *Akses Cepat*, *auto-reset idle* 60 detik, dan skrip `JALANKAN_KIOSK.bat` untuk mode *fullscreen*.
 
 ## Teknologi
 - PHP 8.1+ & Laravel 10
@@ -42,4 +43,4 @@ php artisan key:generate
    ```bash
    php artisan serve
    ```
-4. Buka `http://127.0.0.1:8000` (Pengunjung) atau `http://127.0.0.1:8000/login` (Admin demo: `admin@jantipark.com` / `jantipark123`).
+4. Buka `http://127.0.0.1:8000` (Preview), `http://127.0.0.1:8000/kiosk` (Mode Kiosk Layar Sentuh), atau `http://127.0.0.1:8000/login` (Admin demo: `admin@jantipark.com` / `jantipark123`).

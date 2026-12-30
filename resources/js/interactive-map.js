@@ -1,5 +1,9 @@
-export function initJantiMap(rootEl, facilities, initialSlug = null) {
+export function initJantiMap(rootEl, facilities, options = {}) {
     if (!rootEl) return;
+
+    const config = typeof options === 'string'
+        ? { initialSlug: options, isKiosk: false, idleTimeoutSeconds: 60 }
+        : { initialSlug: null, isKiosk: false, idleTimeoutSeconds: 60, ...options };
 
     const viewport = rootEl.querySelector('[data-map-viewport]');
     const stage = rootEl.querySelector('[data-map-stage]');
@@ -9,6 +13,8 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
     const searchInput = rootEl.querySelector('[data-search-input]');
     const zoneSelect = rootEl.querySelector('[data-zone-select]');
     const categoryButtons = rootEl.querySelectorAll('[data-category-btn]');
+    const quickButtons = rootEl.querySelectorAll('[data-quick-slug]');
+    const resetAllButtons = rootEl.querySelectorAll('[data-reset-all]');
 
     const detailCard = rootEl.querySelector('[data-detail-card]');
     const detailName = rootEl.querySelector('[data-detail-name]');
@@ -27,6 +33,10 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
     const tabListBtn = rootEl.querySelector('[data-tab-list]');
     const sidebarPane = rootEl.querySelector('[data-sidebar-pane]');
     const mapPane = rootEl.querySelector('[data-map-pane]');
+
+    const idleNotice = rootEl.querySelector('[data-idle-notice]');
+    const idleSecondsEl = rootEl.querySelector('[data-idle-seconds]');
+    const infoModal = document.getElementById('infoModal');
 
     let activeCategory = 'all';
     let activeZone = 'all';
@@ -61,16 +71,68 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
         applyTransform(true);
     }
 
+    function syncCategoryButtons() {
+        categoryButtons.forEach((b) => {
+            const isActive = b.dataset.categoryBtn === activeCategory;
+            b.dataset.active = isActive ? 'true' : 'false';
+            b.classList.toggle('ring-2', isActive);
+            b.classList.toggle('ring-slate-900', isActive);
+            b.classList.toggle('bg-slate-900', isActive && b.dataset.categoryBtn === 'all');
+            b.classList.toggle('text-white', isActive && b.dataset.categoryBtn === 'all');
+        });
+    }
+
+    function syncQuickButtons() {
+        const selectedFacility = facilities.find((f) => f.id === selectedId);
+        const selectedSlug = selectedFacility?.slug || null;
+        quickButtons.forEach((btn) => {
+            const isActive = btn.dataset.quickSlug === selectedSlug;
+            btn.classList.toggle('ring-2', isActive);
+            btn.classList.toggle('ring-sky-600', isActive);
+            btn.classList.toggle('bg-sky-50', isActive);
+        });
+    }
+
+    function resetAll() {
+        activeCategory = 'all';
+        activeZone = 'all';
+        searchQuery = '';
+        selectedId = null;
+
+        if (searchInput) searchInput.value = '';
+        if (zoneSelect) zoneSelect.value = 'all';
+        detailCard?.classList.add('hidden');
+        infoModal?.classList.add('hidden');
+
+        syncCategoryButtons();
+        resetView();
+        setMobileTab('map');
+        render();
+    }
+
+    function isDefaultState() {
+        const modalClosed = !infoModal || infoModal.classList.contains('hidden');
+        return (
+            activeCategory === 'all' &&
+            activeZone === 'all' &&
+            searchQuery === '' &&
+            selectedId === null &&
+            modalClosed &&
+            Math.abs(scale - 1) < 0.05 &&
+            Math.abs(translateX) < 5 &&
+            Math.abs(translateY) < 5
+        );
+    }
+
     function focusFacilityOnMap(facility) {
         const vpRect = viewport.getBoundingClientRect();
         const stageWidth = stage.offsetWidth;
-        const stageHeight = stage.offsetHeight;
 
         if (!vpRect.width || !stageWidth) return;
 
         const targetScale = Math.max(scale, 1.75);
         const pointX = (facility.coord_x / 100) * stageWidth;
-        const pointY = (facility.coord_y / 100) * stageHeight;
+        const pointY = (facility.coord_y / 100) * stage.offsetHeight;
 
         scale = clamp(targetScale, MIN_SCALE, MAX_SCALE);
         translateX = vpRect.width / 2 - pointX * scale;
@@ -103,12 +165,10 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
         selectedId = facility.id;
 
         if (shouldFocus) {
-            // Switch to map on mobile if currently on list
             setMobileTab('map');
             requestAnimationFrame(() => focusFacilityOnMap(facility));
         }
 
-        // Populate detail card
         detailName.textContent = facility.name;
         detailCategory.textContent = facility.category?.name || 'Fasilitas';
         detailCategory.style.backgroundColor = `${facility.category?.color_hex || '#0284C7'}1A`;
@@ -142,6 +202,8 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
                 isSelected ? 'z-30' : 'z-10 hover:z-20',
             ].join(' ');
 
+            const pinSizeClass = config.isKiosk ? 'h-8 w-8' : 'h-7 w-7';
+
             btn.innerHTML = `
                 <span class="relative flex flex-col items-center">
                     <span class="mb-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-semibold shadow-sm transition-all ${
@@ -150,11 +212,11 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
                             : 'bg-white/95 text-slate-800 opacity-0 group-hover:opacity-100 border border-slate-200'
                     }">${escapeHtml(f.name)}</span>
                     <span class="relative flex items-center justify-center">
-                        ${isSelected ? `<span class="absolute inline-flex h-8 w-8 animate-ping rounded-full opacity-45" style="background-color:${color}"></span>` : ''}
-                        <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white shadow-md transition-transform ${
+                        ${isSelected ? `<span class="absolute inline-flex h-9 w-9 animate-ping rounded-full opacity-45" style="background-color:${color}"></span>` : ''}
+                        <span class="flex ${pinSizeClass} items-center justify-center rounded-full border-2 border-white shadow-md transition-transform ${
                             isSelected ? 'scale-125 ring-2 ring-slate-900/30' : 'group-hover:scale-110'
                         }" style="background-color:${color}">
-                            <span class="h-2 w-2 rounded-full bg-white"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
                         </span>
                     </span>
                 </span>
@@ -191,7 +253,8 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
             const item = document.createElement('button');
             item.type = 'button';
             item.className = [
-                'w-full text-left rounded-xl border p-3 transition-all',
+                'w-full text-left rounded-xl border transition-all',
+                config.isKiosk ? 'p-3.5' : 'p-3',
                 isSelected
                     ? 'border-sky-500 bg-sky-50/70 shadow-sm ring-1 ring-sky-500'
                     : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
@@ -219,6 +282,7 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
         const filtered = getFilteredFacilities();
         renderPins(filtered);
         renderList(filtered);
+        syncQuickButtons();
     }
 
     function setMobileTab(tab) {
@@ -247,7 +311,7 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
             .replace(/'/g, '&#039;');
     }
 
-    // Event bindings: filters
+    // Filter & Search bindings
     searchInput?.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         render();
@@ -261,16 +325,32 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
     categoryButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             activeCategory = btn.dataset.categoryBtn;
-            categoryButtons.forEach((b) => {
-                const isActive = b.dataset.categoryBtn === activeCategory;
-                b.dataset.active = isActive ? 'true' : 'false';
-                b.classList.toggle('ring-2', isActive);
-                b.classList.toggle('ring-slate-900', isActive);
-                b.classList.toggle('bg-slate-900', isActive && b.dataset.categoryBtn === 'all');
-                b.classList.toggle('text-white', isActive && b.dataset.categoryBtn === 'all');
-            });
+            syncCategoryButtons();
             render();
         });
+    });
+
+    // Quick Tap popular facility shortcuts
+    quickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const slug = btn.dataset.quickSlug;
+            const target = facilities.find((f) => f.slug === slug);
+            if (!target) return;
+
+            // Ensure target pin isn't hidden by previous filters
+            activeCategory = 'all';
+            activeZone = 'all';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            if (zoneSelect) zoneSelect.value = 'all';
+            syncCategoryButtons();
+
+            selectFacility(target, true);
+        });
+    });
+
+    resetAllButtons.forEach((btn) => {
+        btn.addEventListener('click', resetAll);
     });
 
     detailClose?.addEventListener('click', () => {
@@ -348,10 +428,44 @@ export function initJantiMap(rootEl, facilities, initialSlug = null) {
     tabMapBtn?.addEventListener('click', () => setMobileTab('map'));
     tabListBtn?.addEventListener('click', () => setMobileTab('list'));
 
+    // Idle Auto-Reset Timer for Touchscreen Kiosk
+    if (config.isKiosk && config.idleTimeoutSeconds > 0) {
+        let idleSeconds = 0;
+
+        const resetIdleTimer = () => {
+            idleSeconds = 0;
+            idleNotice?.classList.add('hidden');
+        };
+
+        ['pointerdown', 'keydown', 'wheel', 'input', 'click'].forEach((evt) => {
+            window.addEventListener(evt, resetIdleTimer, { passive: true });
+        });
+
+        setInterval(() => {
+            if (isDefaultState()) {
+                idleSeconds = 0;
+                idleNotice?.classList.add('hidden');
+                return;
+            }
+
+            idleSeconds += 1;
+            const remaining = config.idleTimeoutSeconds - idleSeconds;
+
+            if (remaining <= 10 && remaining > 0) {
+                if (idleSecondsEl) idleSecondsEl.textContent = String(remaining);
+                idleNotice?.classList.remove('hidden');
+            } else if (remaining <= 0) {
+                idleNotice?.classList.add('hidden');
+                resetAll();
+                idleSeconds = 0;
+            }
+        }, 1000);
+    }
+
     render();
 
-    if (initialSlug) {
-        const found = facilities.find((f) => f.slug === initialSlug);
+    if (config.initialSlug) {
+        const found = facilities.find((f) => f.slug === config.initialSlug);
         if (found) selectFacility(found, true);
     }
 }

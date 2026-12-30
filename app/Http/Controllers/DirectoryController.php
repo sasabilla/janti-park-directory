@@ -13,6 +13,16 @@ class DirectoryController extends Controller
 {
     public function index(Request $request): View
     {
+        return $this->renderDirectory($request, $request->boolean('kiosk'));
+    }
+
+    public function kiosk(Request $request): View
+    {
+        return $this->renderDirectory($request, true);
+    }
+
+    private function renderDirectory(Request $request, bool $isKiosk): View
+    {
         $categories = Category::orderBy('sort_order')->get();
         $zones = Zone::orderBy('id')->get();
 
@@ -23,11 +33,31 @@ class DirectoryController extends Controller
 
         $selectedSlug = $request->query('facility');
 
+        $quickTapSlugs = [
+            'kamar-mandi' => 'Toilet / Bilas',
+            'musholla' => 'Musholla',
+            'kolam-renang-anak-anak' => 'Kolam Anak',
+            'gazebo' => 'Gazebo',
+            'warung' => 'Warung Makan',
+            'zona-parkir' => 'Area Parkir',
+        ];
+
+        $quickFacilities = collect($quickTapSlugs)
+            ->map(function (string $label, string $slug) use ($facilities) {
+                $match = $facilities->firstWhere('slug', $slug);
+
+                return $match ? ['slug' => $slug, 'label' => $label, 'color' => $match->category->color_hex ?? '#0284C7'] : null;
+            })
+            ->filter()
+            ->values();
+
         return view('directory.index', [
             'categories' => $categories,
             'zones' => $zones,
             'facilities' => $facilities,
             'selectedSlug' => $selectedSlug,
+            'isKiosk' => $isKiosk,
+            'quickFacilities' => $quickFacilities,
         ]);
     }
 
