@@ -9,6 +9,7 @@ use App\Models\Zone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class FacilityController extends Controller
@@ -30,14 +31,16 @@ class FacilityController extends Controller
     {
         $categories = Category::orderBy('sort_order')->get();
         $zones = Zone::orderBy('id')->get();
+        $icons = Facility::availableIcons();
         $facility = new Facility([
+            'icon' => 'map-pin',
             'coord_x' => 50.00,
             'coord_y' => 50.00,
             'is_accessible' => true,
             'is_active' => true,
         ]);
 
-        return view('admin.facilities.form', compact('facility', 'categories', 'zones'));
+        return view('admin.facilities.form', compact('facility', 'categories', 'zones', 'icons'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -56,8 +59,9 @@ class FacilityController extends Controller
     {
         $categories = Category::orderBy('sort_order')->get();
         $zones = Zone::orderBy('id')->get();
+        $icons = Facility::availableIcons();
 
-        return view('admin.facilities.form', compact('facility', 'categories', 'zones'));
+        return view('admin.facilities.form', compact('facility', 'categories', 'zones', 'icons'));
     }
 
     public function update(Request $request, Facility $facility): RedirectResponse
@@ -88,6 +92,7 @@ class FacilityController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
+            'icon' => ['required', 'string', Rule::in(array_keys(Facility::availableIcons()))],
             'category_id' => ['required', 'exists:categories,id'],
             'zone_id' => ['required', 'exists:zones,id'],
             'description' => ['required', 'string', 'max:1000'],

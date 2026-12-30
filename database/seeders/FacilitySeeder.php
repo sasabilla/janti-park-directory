@@ -19,6 +19,7 @@ class FacilitySeeder extends Seeder
             // 1. Wahana Air & Rekreasi
             [
                 'name' => 'Kolam Renang Anak-anak',
+                'icon' => 'kids-pool',
                 'category' => 'wahana-air',
                 'zone' => 'zona-tengah',
                 'x' => 43.50,
@@ -30,6 +31,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Kolam Renang Dewasa',
+                'icon' => 'swimmer',
                 'category' => 'wahana-air',
                 'zone' => 'zona-utara',
                 'x' => 32.00,
@@ -41,6 +43,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Kolam Terapi',
+                'icon' => 'therapy',
                 'category' => 'wahana-air',
                 'zone' => 'zona-tengah',
                 'x' => 51.50,
@@ -52,6 +55,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Kolam Ikan',
+                'icon' => 'fish',
                 'category' => 'wahana-air',
                 'zone' => 'zona-utara',
                 'x' => 30.00,
@@ -63,6 +67,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Sewa Ban',
+                'icon' => 'lifebuoy',
                 'category' => 'wahana-air',
                 'zone' => 'zona-tengah',
                 'x' => 39.50,
@@ -74,6 +79,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Ketchehan',
+                'icon' => 'droplets',
                 'category' => 'wahana-air',
                 'zone' => 'zona-tengah',
                 'x' => 70.50,
@@ -87,6 +93,7 @@ class FacilitySeeder extends Seeder
             // 2. Outbound & Area Hijau
             [
                 'name' => 'Area Outbond',
+                'icon' => 'outbound',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-utara',
                 'x' => 14.50,
@@ -98,6 +105,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Basecamp Outbound',
+                'icon' => 'flag',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-laguna',
                 'x' => 21.00,
@@ -109,6 +117,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Lapangan',
+                'icon' => 'field',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-utara',
                 'x' => 13.00,
@@ -120,6 +129,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Taman',
+                'icon' => 'tree',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-utara',
                 'x' => 11.50,
@@ -131,6 +141,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Taman Seledri',
+                'icon' => 'leaf',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-utara',
                 'x' => 17.50,
@@ -142,6 +153,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Camping Ground',
+                'icon' => 'tent',
                 'category' => 'outbound-hijau',
                 'zone' => 'zona-utara',
                 'x' => 22.50,
@@ -155,6 +167,7 @@ class FacilitySeeder extends Seeder
             // 3. Kuliner & Bersantai
             [
                 'name' => 'Warung',
+                'icon' => 'utensils',
                 'category' => 'kuliner-santai',
                 'zone' => 'zona-laguna',
                 'x' => 44.50,
@@ -166,6 +179,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Lesehan',
+                'icon' => 'bowl',
                 'category' => 'kuliner-santai',
                 'zone' => 'zona-laguna',
                 'x' => 38.50,
@@ -177,6 +191,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Gazebo',
+                'icon' => 'gazebo',
                 'category' => 'kuliner-santai',
                 'zone' => 'zona-laguna',
                 'x' => 36.20,
@@ -188,6 +203,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Pendopo',
+                'icon' => 'joglo',
                 'category' => 'kuliner-santai',
                 'zone' => 'zona-laguna',
                 'x' => 55.00,
@@ -199,6 +215,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Pantry',
+                'icon' => 'cup',
                 'category' => 'kuliner-santai',
                 'zone' => 'zona-tengah',
                 'x' => 58.00,
@@ -212,6 +229,7 @@ class FacilitySeeder extends Seeder
             // 4. Fasilitas Umum & Ibadah
             [
                 'name' => 'Musholla',
+                'icon' => 'mosque',
                 'category' => 'fasilitas-umum',
                 'zone' => 'zona-tengah',
                 'x' => 61.80,
@@ -223,6 +241,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Kamar Mandi',
+                'icon' => 'toilet',
                 'category' => 'fasilitas-umum',
                 'zone' => 'zona-laguna',
                 'x' => 46.50,
@@ -234,6 +253,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Smoking Area',
+                'icon' => 'smoking',
                 'category' => 'fasilitas-umum',
                 'zone' => 'zona-tengah',
                 'x' => 70.50,
@@ -247,6 +267,7 @@ class FacilitySeeder extends Seeder
             // 5. Akses, Layanan & Pengelola
             [
                 'name' => 'Zona Parkir',
+                'icon' => 'parking',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-depan',
                 'x' => 85.00,
@@ -258,6 +279,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Loket Parkir',
+                'icon' => 'car',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-depan',
                 'x' => 95.00,
@@ -269,6 +291,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Loket Masuk',
+                'icon' => 'ticket',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-depan',
                 'x' => 66.00,
@@ -280,6 +303,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Kantor',
+                'icon' => 'building',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-utara',
                 'x' => 40.50,
@@ -291,6 +315,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Gedung Serbaguna',
+                'icon' => 'hall',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-utara',
                 'x' => 33.00,
@@ -302,6 +327,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Pangkalan Rescue',
+                'icon' => 'first-aid',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-tengah',
                 'x' => 43.00,
@@ -313,6 +339,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Basecamp',
+                'icon' => 'shield',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-laguna',
                 'x' => 52.50,
@@ -324,6 +351,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'Gudang',
+                'icon' => 'warehouse',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-utara',
                 'x' => 41.50,
@@ -344,6 +372,7 @@ class FacilitySeeder extends Seeder
                     'category_id' => $categories[$item['category']],
                     'zone_id' => $zones[$item['zone']],
                     'name' => $item['name'],
+                    'icon' => $item['icon'],
                     'description' => $item['description'],
                     'coord_x' => $item['x'],
                     'coord_y' => $item['y'],

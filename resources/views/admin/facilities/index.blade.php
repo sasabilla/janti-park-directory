@@ -63,7 +63,15 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse($facilities as $facility)
                             <tr class="hover:bg-slate-50/60">
-                                <td class="px-4 py-3 font-semibold text-slate-900">{{ $facility->name }}</td>
+                                <td class="px-4 py-3 font-semibold text-slate-900">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white shadow-sm"
+                                              style="background-color: {{ $facility->category->color_hex }}">
+                                            <span data-facility-icon="{{ $facility->icon ?? 'map-pin' }}" data-icon-class="h-4 w-4 text-white"></span>
+                                        </span>
+                                        <span>{{ $facility->name }}</span>
+                                    </div>
+                                </td>
                                 <td class="px-4 py-3">
                                     <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
                                         style="background-color: {{ $facility->category->color_hex }}1A; color: {{ $facility->category->color_hex }}">

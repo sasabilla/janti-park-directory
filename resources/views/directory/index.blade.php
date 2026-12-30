@@ -57,7 +57,9 @@
             @foreach($quickFacilities as $quick)
                 <button type="button" data-quick-slug="{{ $quick['slug'] }}"
                     class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 active:scale-95 {{ $isKiosk ? 'px-4 py-2 text-sm' : 'px-3 py-1.5 text-xs' }}">
-                    <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ $quick['color'] }}"></span>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-lg text-white" style="background-color: {{ $quick['color'] }}">
+                        <span data-facility-icon="{{ $quick['icon'] }}" data-icon-class="h-3.5 w-3.5 text-white"></span>
+                    </span>
                     {{ $quick['label'] }}
                 </button>
             @endforeach
@@ -178,10 +180,13 @@
             <!-- Floating Facility Detail Card -->
             <div data-detail-card class="hidden absolute bottom-4 left-4 right-4 z-30 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:left-auto sm:w-96">
                 <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <span data-detail-category class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold"></span>
-                        <h2 data-detail-name class="mt-1 text-base font-bold text-slate-900"></h2>
-                        <p data-detail-zone class="text-xs font-medium text-slate-500"></p>
+                    <div class="flex items-start gap-3">
+                        <div data-detail-icon class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm"></div>
+                        <div>
+                            <span data-detail-category class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold"></span>
+                            <h2 data-detail-name class="mt-1 text-base font-bold text-slate-900"></h2>
+                            <p data-detail-zone class="text-xs font-medium text-slate-500"></p>
+                        </div>
                     </div>
                     <button type="button" data-detail-close aria-label="Tutup detail"
                         class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600">

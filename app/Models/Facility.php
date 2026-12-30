@@ -15,6 +15,7 @@ class Facility extends Model
         'zone_id',
         'name',
         'slug',
+        'icon',
         'description',
         'coord_x',
         'coord_y',
@@ -30,6 +31,41 @@ class Facility extends Model
         'is_accessible' => 'boolean',
         'is_active' => 'boolean',
     ];
+
+    public static function availableIcons(): array
+    {
+        return [
+            'kids-pool' => 'Kolam Anak',
+            'swimmer' => 'Kolam Renang',
+            'therapy' => 'Kolam Terapi',
+            'fish' => 'Kolam Ikan',
+            'lifebuoy' => 'Sewa Ban / Pelampung',
+            'droplets' => 'Ketchehan / Bermain Air',
+            'outbound' => 'Area Outbond',
+            'flag' => 'Basecamp / Pos Outbound',
+            'field' => 'Lapangan Terbuka',
+            'tree' => 'Taman & Pohon',
+            'leaf' => 'Taman Tanaman / Seledri',
+            'tent' => 'Camping Ground',
+            'utensils' => 'Warung / Kuliner',
+            'bowl' => 'Lesehan / Makanan',
+            'gazebo' => 'Gazebo / Saung',
+            'joglo' => 'Pendopo / Joglo',
+            'cup' => 'Pantry / Minuman',
+            'mosque' => 'Musholla / Masjid',
+            'toilet' => 'Toilet / Kamar Mandi',
+            'smoking' => 'Smoking Area',
+            'parking' => 'Zona Parkir',
+            'car' => 'Loket Parkir / Kendaraan',
+            'ticket' => 'Loket Masuk / Tiket',
+            'building' => 'Kantor Pengelola',
+            'hall' => 'Gedung Serbaguna',
+            'first-aid' => 'Pangkalan Rescue / P3K',
+            'shield' => 'Basecamp Operasional',
+            'warehouse' => 'Gudang / Logistik',
+            'map-pin' => 'Pin Lokasi Umum',
+        ];
+    }
 
     public function category(): BelongsTo
     {

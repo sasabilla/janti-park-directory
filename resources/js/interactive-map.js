@@ -1,3 +1,5 @@
+import { getFacilityIconSvg } from './facility-icons';
+
 export function initJantiMap(rootEl, facilities, options = {}) {
     if (!rootEl) return;
 
@@ -17,6 +19,7 @@ export function initJantiMap(rootEl, facilities, options = {}) {
     const resetAllButtons = rootEl.querySelectorAll('[data-reset-all]');
 
     const detailCard = rootEl.querySelector('[data-detail-card]');
+    const detailIcon = rootEl.querySelector('[data-detail-icon]');
     const detailName = rootEl.querySelector('[data-detail-name]');
     const detailCategory = rootEl.querySelector('[data-detail-category]');
     const detailZone = rootEl.querySelector('[data-detail-zone]');
@@ -169,10 +172,15 @@ export function initJantiMap(rootEl, facilities, options = {}) {
             requestAnimationFrame(() => focusFacilityOnMap(facility));
         }
 
+        const color = facility.category?.color_hex || '#0284C7';
+        if (detailIcon) {
+            detailIcon.style.backgroundColor = color;
+            detailIcon.innerHTML = getFacilityIconSvg(facility.icon || 'map-pin', 'h-5 w-5 text-white');
+        }
         detailName.textContent = facility.name;
         detailCategory.textContent = facility.category?.name || 'Fasilitas';
-        detailCategory.style.backgroundColor = `${facility.category?.color_hex || '#0284C7'}1A`;
-        detailCategory.style.color = facility.category?.color_hex || '#0284C7';
+        detailCategory.style.backgroundColor = `${color}1A`;
+        detailCategory.style.color = color;
         detailZone.textContent = facility.zone?.name || '-';
         detailDesc.textContent = facility.description;
         detailHours.textContent = facility.open_hours || '08.00 - 16.00 WIB';
@@ -202,7 +210,9 @@ export function initJantiMap(rootEl, facilities, options = {}) {
                 isSelected ? 'z-30' : 'z-10 hover:z-20',
             ].join(' ');
 
-            const pinSizeClass = config.isKiosk ? 'h-8 w-8' : 'h-7 w-7';
+            const pinSizeClass = config.isKiosk ? 'h-9 w-9' : 'h-8 w-8';
+            const iconClass = config.isKiosk ? 'h-5 w-5 text-white' : 'h-4 w-4 text-white';
+            const iconSvg = getFacilityIconSvg(f.icon || 'map-pin', iconClass);
 
             btn.innerHTML = `
                 <span class="relative flex flex-col items-center">
@@ -211,13 +221,14 @@ export function initJantiMap(rootEl, facilities, options = {}) {
                             ? 'bg-slate-900 text-white scale-105'
                             : 'bg-white/95 text-slate-800 opacity-0 group-hover:opacity-100 border border-slate-200'
                     }">${escapeHtml(f.name)}</span>
-                    <span class="relative flex items-center justify-center">
-                        ${isSelected ? `<span class="absolute inline-flex h-9 w-9 animate-ping rounded-full opacity-45" style="background-color:${color}"></span>` : ''}
-                        <span class="flex ${pinSizeClass} items-center justify-center rounded-full border-2 border-white shadow-md transition-transform ${
+                    <span class="relative flex flex-col items-center">
+                        ${isSelected ? `<span class="absolute -top-0.5 inline-flex h-10 w-10 animate-ping rounded-full opacity-45" style="background-color:${color}"></span>` : ''}
+                        <span class="relative flex ${pinSizeClass} items-center justify-center rounded-full border-2 border-white shadow-md transition-transform ${
                             isSelected ? 'scale-125 ring-2 ring-slate-900/30' : 'group-hover:scale-110'
                         }" style="background-color:${color}">
-                            <span class="h-2.5 w-2.5 rounded-full bg-white"></span>
+                            ${iconSvg}
                         </span>
+                        <span class="-mt-1 h-2 w-2 rotate-45 border-b border-r border-white shadow-sm" style="background-color:${color}"></span>
                     </span>
                 </span>
             `;
@@ -260,9 +271,13 @@ export function initJantiMap(rootEl, facilities, options = {}) {
                     : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
             ].join(' ');
 
+            const iconBadge = getFacilityIconSvg(f.icon || 'map-pin', 'h-4 w-4 text-white');
+
             item.innerHTML = `
-                <div class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-3 w-3 shrink-0 rounded-full ring-2 ring-white shadow-sm" style="background-color:${color}"></span>
+                <div class="flex items-start gap-3">
+                    <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-sm" style="background-color:${color}">
+                        ${iconBadge}
+                    </span>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="truncate text-sm font-semibold text-slate-900">${escapeHtml(f.name)}</h3>

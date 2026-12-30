@@ -72,6 +72,7 @@ class DirectoryTest extends TestCase
         $this->actingAs($admin)
             ->post('/admin/facilities', [
                 'name' => 'Pos Informasi Baru',
+                'icon' => 'ticket',
                 'category_id' => $category->id,
                 'zone_id' => $zone->id,
                 'description' => 'Pusat informasi pengunjung baru di dekat loket.',
@@ -84,12 +85,14 @@ class DirectoryTest extends TestCase
             ->assertRedirect('/admin/facilities');
 
         $facility = Facility::where('name', 'Pos Informasi Baru')->firstOrFail();
+        $this->assertEquals('ticket', $facility->icon);
         $this->assertEquals(65.25, $facility->coord_x);
         $this->assertEquals(78.50, $facility->coord_y);
 
         $this->actingAs($admin)
             ->put("/admin/facilities/{$facility->id}", [
                 'name' => 'Pos Informasi Baru',
+                'icon' => 'shield',
                 'category_id' => $category->id,
                 'zone_id' => $zone->id,
                 'description' => 'Pusat informasi pengunjung baru di dekat loket.',
@@ -102,5 +105,6 @@ class DirectoryTest extends TestCase
             ->assertRedirect('/admin/facilities');
 
         $this->assertEquals(70.00, $facility->fresh()->coord_x);
+        $this->assertEquals('shield', $facility->fresh()->icon);
     }
 }

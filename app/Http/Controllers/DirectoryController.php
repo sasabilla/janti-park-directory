@@ -46,7 +46,12 @@ class DirectoryController extends Controller
             ->map(function (string $label, string $slug) use ($facilities) {
                 $match = $facilities->firstWhere('slug', $slug);
 
-                return $match ? ['slug' => $slug, 'label' => $label, 'color' => $match->category->color_hex ?? '#0284C7'] : null;
+                return $match ? [
+                    'slug' => $slug,
+                    'label' => $label,
+                    'icon' => $match->icon ?? 'map-pin',
+                    'color' => $match->category->color_hex ?? '#0284C7',
+                ] : null;
             })
             ->filter()
             ->values();

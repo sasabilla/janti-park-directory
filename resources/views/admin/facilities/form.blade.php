@@ -44,6 +44,25 @@
                         class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
                 </div>
 
+                <div class="grid grid-cols-1 gap-3">
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold text-slate-700">Ikon Denah</label>
+                        <div class="flex items-center gap-2.5">
+                            <span id="icon-preview-box" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm">
+                                <span data-facility-icon="{{ old('icon', $facility->icon ?? 'map-pin') }}" data-icon-class="h-5 w-5 text-white"></span>
+                            </span>
+                            <select id="icon-select" name="icon" required
+                                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                                @foreach($icons as $key => $label)
+                                    <option value="{{ $key }}" @selected(old('icon', $facility->icon ?? 'map-pin') === $key)>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-700">Kategori</label>
@@ -142,8 +161,8 @@
                     <div id="picker-pin"
                          style="left: {{ old('coord_x', $facility->coord_x) }}%; top: {{ old('coord_y', $facility->coord_y) }}%;"
                          class="pointer-events-none absolute -translate-x-1/2 -translate-y-full">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-rose-600 shadow-lg ring-4 ring-rose-500/30">
-                            <span class="h-2 w-2 rounded-full bg-white"></span>
+                        <span id="picker-pin-badge" class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-rose-600 text-white shadow-lg ring-4 ring-rose-500/30">
+                            <span data-facility-icon="{{ old('icon', $facility->icon ?? 'map-pin') }}" data-icon-class="h-4 w-4 text-white"></span>
                         </span>
                     </div>
                 </div>
@@ -160,6 +179,18 @@
         const pin = document.getElementById('picker-pin');
         const inputX = document.getElementById('coord_x');
         const inputY = document.getElementById('coord_y');
+        const iconSelect = document.getElementById('icon-select');
+        const iconPreviewBox = document.getElementById('icon-preview-box');
+        const pickerPinBadge = document.getElementById('picker-pin-badge');
+
+        function syncIconPreview() {
+            if (!iconSelect || !window.getFacilityIconSvg) return;
+            const key = iconSelect.value || 'map-pin';
+            if (iconPreviewBox) iconPreviewBox.innerHTML = window.getFacilityIconSvg(key, 'h-5 w-5 text-white');
+            if (pickerPinBadge) pickerPinBadge.innerHTML = window.getFacilityIconSvg(key, 'h-4 w-4 text-white');
+        }
+
+        iconSelect?.addEventListener('change', syncIconPreview);
 
         function updatePin(x, y) {
             const clampedX = Math.max(0, Math.min(100, x)).toFixed(2);
