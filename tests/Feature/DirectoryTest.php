@@ -22,10 +22,11 @@ class DirectoryTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Janti Park Directory');
+        $response->assertSee('Kolam Busa');
         $response->assertSee('Kolam Renang Anak-anak');
         $response->assertSee('Musholla');
         $response->assertSee('Login Pengelola');
-        $this->assertEquals(28, Facility::count());
+        $this->assertEquals(29, Facility::count());
     }
 
     public function test_kiosk_mode_hides_admin_login_and_shows_quick_tap(): void
@@ -52,7 +53,7 @@ class DirectoryTest extends TestCase
 
         $waterResponse = $this->getJson('/api/facilities?category=wahana-air');
         $waterResponse->assertStatus(200)
-            ->assertJsonPath('count', 6);
+            ->assertJsonPath('count', 7);
     }
 
     public function test_admin_can_login_and_create_and_update_facility_coordinates(): void

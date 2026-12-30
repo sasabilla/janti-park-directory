@@ -35,6 +35,7 @@ class Facility extends Model
     public static function availableIcons(): array
     {
         return [
+            'foam-pool' => 'Kolam Busa (Mandi Salju)',
             'kids-pool' => 'Kolam Anak',
             'swimmer' => 'Kolam Renang',
             'therapy' => 'Kolam Terapi',

@@ -34,6 +34,7 @@ class DirectoryController extends Controller
         $selectedSlug = $request->query('facility');
 
         $quickTapSlugs = [
+            'kolam-busa' => 'Kolam Busa',
             'kamar-mandi' => 'Toilet / Bilas',
             'musholla' => 'Musholla',
             'kolam-renang-anak-anak' => 'Kolam Anak',

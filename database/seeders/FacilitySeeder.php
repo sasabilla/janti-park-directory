@@ -18,6 +18,18 @@ class FacilitySeeder extends Seeder
         $facilities = [
             // 1. Wahana Air & Rekreasi
             [
+                'name' => 'Kolam Busa',
+                'icon' => 'foam-pool',
+                'category' => 'wahana-air',
+                'zone' => 'zona-tengah',
+                'x' => 45.50,
+                'y' => 83.80,
+                'description' => 'Wahana favorit keluarga dan anak-anak dengan semprotan busa tebal menyerupai salju yang aman dan tidak perih di mata.',
+                'open_hours' => '08.00 - 16.00 WIB',
+                'is_accessible' => true,
+                'tags' => 'kolam,busa,salju,mandi busa,anak,wahana',
+            ],
+            [
                 'name' => 'Kolam Renang Anak-anak',
                 'icon' => 'kids-pool',
                 'category' => 'wahana-air',
@@ -330,8 +342,8 @@ class FacilitySeeder extends Seeder
                 'icon' => 'first-aid',
                 'category' => 'akses-layanan',
                 'zone' => 'zona-tengah',
-                'x' => 43.00,
-                'y' => 83.50,
+                'x' => 39.00,
+                'y' => 81.00,
                 'description' => 'Pos penjagaan keselamatan kolam (lifeguard) dan pertolongan pertama bagi pengunjung.',
                 'open_hours' => '08.00 - 16.00 WIB',
                 'is_accessible' => true,
